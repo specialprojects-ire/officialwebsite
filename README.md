@@ -7,7 +7,7 @@ A single static page (`index.html`) with no build step. Open it in a browser or 
 
 ## Logo
 
-Final logo, approved 2026-12-12: a vilvam (bael) leaf with three leaflets (dark green `#2A5918`, orange `#FF9310` and lime `#61D933`) with fine white veins, next to the "Trinethra" wordmark. The wordmark has a slanted capital "T", an orange "e", and three rudraksha beads in the leaf colours over the "i" and the "t". The tagline "GLOBAL HEALTHCARE TECHNOLOGY SOLUTIONS" runs underneath. Text is converted to outlines, so the files look the same everywhere.
+Final logo, approved 2026-12-12: a vilvam (bael) leaf with three leaflets (dark green `#2A5918`, orange `#FF9310` and lime `#61D933`) with fine white veins, next to the "Trinethra" wordmark. The wordmark has a slanted capital "T", an orange "e", and three rudraksha beads in the leaf colours over the "i" and the "t". The tagline "GLOBAL HEALTHCARE TECHNOLOGY SOLUTIONS" runs underneath, and the ™ mark sits at the top right of the name. Text is converted to outlines, so the files look the same everywhere.
 
 | File | Use |
 | --- | --- |
@@ -18,7 +18,7 @@ Final logo, approved 2026-12-12: a vilvam (bael) leaf with three leaflets (dark 
 | `assets/logo/trinethra-social.png` | 1200×630 preview image for links shared on social media |
 | `assets/logo/trinethra-logo-final-2026-12-12.svg` / `.png` | Archived master copy of the approved logo (high-resolution PNG) |
 
-Use ® only once the trademark is registered; until then use ™.
+The logo carries ™ (trademark claimed, not yet registered). Switch to ® only after the trademark registration certificate is issued.
 
 ## Brand colors
 
