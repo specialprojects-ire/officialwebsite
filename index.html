@@ -76,8 +76,9 @@
         .reveal.is-visible { opacity: 1; transform: none; }
 
 
-        .hero-lenses .lens { transform-box: fill-box; transform-origin: center; animation: lens-in .8s cubic-bezier(.16,1,.3,1) var(--d) both; }
-        @keyframes lens-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
+        .journey::before { content: ''; position: absolute; left: 8px; top: 22px; bottom: 22px; width: 2px; background: #E3E8DF; }
+        .journey-step { animation: step-in .6s cubic-bezier(.16,1,.3,1) var(--d) both; }
+        @keyframes step-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
 
         .mark { background: rgba(255, 140, 0, .25); color: #FFE6C7; border-radius: 4px; padding: 0 3px; }
 
@@ -189,12 +190,12 @@
             <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
                 <div class="lg:col-span-7">
                     <h1 class="font-display text-[2.05rem] min-[400px]:text-[2.3rem] sm:text-6xl xl:text-[4.4rem] font-extrabold leading-[1.04] tracking-[-0.035em]">
-                        <span class="block">AI at the core.</span>
-                        <span class="block">Experts in the loop.</span>
-                        <span class="block">Built for the world.</span>
+                        <span class="block">Every chart coded.</span>
+                        <span class="block">Every claim paid.</span>
+                        <span class="block">Every audit ready.</span>
                     </h1>
                     <p class="mt-7 text-lg text-[#C9D8BF] leading-relaxed max-w-[34rem]">
-                        Trinethra uses AI to code, bill and review clinical records for hospitals, physician groups and health plans around the world. Certified professionals check every result before it leaves our hands.
+                        Trinethra runs medical coding, billing and the full revenue cycle for hospitals, physician groups and health plans around the world. AI speeds up every step, and certified coders and billers check every result.
                     </p>
                     <div class="mt-9 flex flex-wrap gap-3">
                         <a href="#contact" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-brand-500 text-navy-950 font-semibold hover:bg-brand-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Schedule a consultation</a>
@@ -207,49 +208,54 @@
                     </ul>
                 </div>
 
-                <!-- Three lenses reading one clinical note -->
+                <!-- One encounter through the whole platform -->
                 <figure class="lg:col-span-5">
-                    <svg class="hero-lenses w-full max-w-[560px] mx-auto h-auto" viewBox="0 0 560 560" role="img" aria-labelledby="lens-title lens-desc">
-                        <title id="lens-title">Three-lens review of a clinical note</title>
-                        <desc id="lens-desc">A progress note checked through three lenses. Clinical: codes E11.22 and N18.32 for diabetic chronic kidney disease, stage 3b. Compliance: MEAT criteria met, with eGFR 38 as evidence. Financial: a clean claim with no payer edits.</desc>
-                        <g font-family="Inter, system-ui, sans-serif">
-                            <rect x="120" y="110" width="320" height="360" rx="14" fill="#FFFFFF"/>
-                            <text x="144" y="178" font-size="12.5" font-weight="600" fill="#6B7766">Progress note</text>
-                            <text x="416" y="178" font-size="12.5" fill="#6B7766" text-anchor="end">Encounter 20417</text>
-                            <line x1="144" y1="192" x2="416" y2="192" stroke="#E3E8DF"/>
-                            <rect x="131" y="223" width="4" height="45" rx="2" fill="#61D933"/>
-                            <g font-size="14.5" fill="#24301F">
-                                <text x="144" y="214">72-year-old man, follow-up visit.</text>
-                                <text x="144" y="238" fill="#2F7A12" font-weight="600">Type 2 diabetes with diabetic chronic</text>
-                                <text x="144" y="262"><tspan fill="#2F7A12" font-weight="600">kidney disease.</tspan> Latest <tspan fill="#2A5918" font-weight="700" text-decoration="underline">eGFR 38</tspan>,</text>
-                                <text x="144" y="286">consistent with CKD stage 3b.</text>
-                                <text x="144" y="310">Hypertension controlled on current</text>
-                                <text x="144" y="334">regimen. Reduce metformin dose and</text>
-                                <text x="144" y="358">recheck renal panel in 3 months.</text>
-                            </g>
-                            <g fill="#EEF2EA"><rect x="144" y="384" width="230" height="9" rx="4.5"/><rect x="144" y="404" width="190" height="9" rx="4.5"/><rect x="144" y="424" width="210" height="9" rx="4.5"/></g>
-
-                            <g class="lens" style="--d:.15s">
-                                <circle cx="280" cy="84" r="74" fill="#FFFFFF" stroke="#FF9310" stroke-width="7"/>
-                                <text x="280" y="62" font-size="13" font-weight="700" fill="#B35F00" text-anchor="middle">Financial</text>
-                                <text x="280" y="88" font-size="18" font-weight="700" fill="#24301F" text-anchor="middle">Clean claim</text>
-                                <text x="280" y="109" font-size="12.5" fill="#6B7766" text-anchor="middle">0 payer edits</text>
-                            </g>
-                            <g class="lens" style="--d:.35s">
-                                <circle cx="442" cy="440" r="74" fill="#FFFFFF" stroke="#2A5918" stroke-width="7"/>
-                                <text x="442" y="418" font-size="13" font-weight="700" fill="#2A5918" text-anchor="middle">Compliance</text>
-                                <text x="442" y="444" font-size="18" font-weight="700" fill="#24301F" text-anchor="middle">MEAT met</text>
-                                <text x="442" y="465" font-size="12.5" fill="#6B7766" text-anchor="middle">Evidence: eGFR 38</text>
-                            </g>
-                            <g class="lens" style="--d:.55s">
-                                <circle cx="118" cy="440" r="74" fill="#FFFFFF" stroke="#61D933" stroke-width="7"/>
-                                <text x="118" y="418" font-size="13" font-weight="700" fill="#2F7A12" text-anchor="middle">Clinical</text>
-                                <text x="118" y="444" font-size="16" font-weight="700" fill="#24301F" text-anchor="middle">E11.22, N18.32</text>
-                                <text x="118" y="465" font-size="12.5" fill="#6B7766" text-anchor="middle">Diabetic CKD 3b</text>
-                            </g>
-                        </g>
-                    </svg>
-                    <figcaption class="mt-4 text-center text-sm text-[#C9D8BF]">Every chart is read by AI, then checked clinically, financially and for compliance.</figcaption>
+                    <div class="mx-auto max-w-[460px] rounded-2xl bg-white text-[#24301F] p-6 sm:p-7 shadow-2xl shadow-black/30">
+                        <div class="flex items-baseline justify-between gap-4">
+                            <p class="font-display font-bold text-lg">One encounter, visit to payment</p>
+                            <p class="text-xs text-[#5C6857] whitespace-nowrap">Encounter 20417</p>
+                        </div>
+                        <p class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#5C6857]">
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#61D933]" aria-hidden="true"></span>Clinical lens</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#FF9310]" aria-hidden="true"></span>Financial lens</span>
+                            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#2A5918]" aria-hidden="true"></span>Compliance lens</span>
+                        </p>
+                        <ol class="journey relative mt-5">
+                            <li class="journey-step relative pl-9 py-2.5" style="--d:0.15s">
+                                <span class="absolute left-0 top-3.5 w-[18px] h-[18px] rounded-full border-[3px] bg-white" style="border-color:#61D933" aria-hidden="true"></span>
+                                <a href="#svc-cdi" class="font-semibold text-[#24301F] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 rounded">Clinical documentation</a>
+                                <span class="block text-sm text-[#5C6857]">Note complete, 1 query closed<span class="sr-only"> (Clinical lens)</span></span>
+                            </li>
+                            <li class="journey-step relative pl-9 py-2.5" style="--d:0.27s">
+                                <span class="absolute left-0 top-3.5 w-[18px] h-[18px] rounded-full border-[3px] bg-white" style="border-color:#61D933" aria-hidden="true"></span>
+                                <a href="#svc-coding" class="font-semibold text-[#24301F] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 rounded">Medical coding</a>
+                                <span class="block text-sm text-[#5C6857]">E11.22, N18.32, I12.9 assigned<span class="sr-only"> (Clinical lens)</span></span>
+                            </li>
+                            <li class="journey-step relative pl-9 py-2.5" style="--d:0.39s">
+                                <span class="absolute left-0 top-3.5 w-[18px] h-[18px] rounded-full border-[3px] bg-white" style="border-color:#2A5918" aria-hidden="true"></span>
+                                <a href="#svc-risk" class="font-semibold text-[#24301F] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 rounded">Risk adjustment</a>
+                                <span class="block text-sm text-[#5C6857]">HCCs captured, MEAT met<span class="sr-only"> (Compliance lens)</span></span>
+                            </li>
+                            <li class="journey-step relative pl-9 py-2.5" style="--d:0.51s">
+                                <span class="absolute left-0 top-3.5 w-[18px] h-[18px] rounded-full border-[3px] bg-white" style="border-color:#FF9310" aria-hidden="true"></span>
+                                <a href="#svc-billing" class="font-semibold text-[#24301F] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 rounded">Medical billing</a>
+                                <span class="block text-sm text-[#5C6857]">Clean claim, 0 payer edits<span class="sr-only"> (Financial lens)</span></span>
+                            </li>
+                            <li class="journey-step relative pl-9 py-2.5" style="--d:0.63s">
+                                <span class="absolute left-0 top-3.5 w-[18px] h-[18px] rounded-full border-[3px] bg-white" style="border-color:#FF9310" aria-hidden="true"></span>
+                                <a href="#svc-rcm" class="font-semibold text-[#24301F] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 rounded">Revenue cycle</a>
+                                <span class="block text-sm text-[#5C6857]">Payment posted, no denial<span class="sr-only"> (Financial lens)</span></span>
+                            </li>
+                            <li class="journey-step relative pl-9 py-2.5" style="--d:0.75s">
+                                <span class="absolute left-0 top-3.5 w-[18px] h-[18px] rounded-full border-[3px] bg-white" style="border-color:#2A5918" aria-hidden="true"></span>
+                                <a href="#svc-audit" class="font-semibold text-[#24301F] hover:underline underline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy-900 rounded">Coding audit</a>
+                                <span class="block text-sm text-[#5C6857]">Audit trail complete<span class="sr-only"> (Compliance lens)</span></span>
+                            </li>
+                        </ol>
+                        <a href="#svc-engineering" class="mt-4 flex items-center gap-2 rounded-xl bg-[#F1F5EE] px-4 py-3 text-sm font-medium text-[#24301F] hover:bg-[#E6EEE1] focus-visible:outline focus-visible:outline-2 focus-visible:outline-navy-900">
+                            <i class="fa-solid fa-microchip text-navy-900" aria-hidden="true"></i> All on one platform, built by our own healthcare software team
+                        </a>
+                    </div>
                 </figure>
             </div>
         </div>
