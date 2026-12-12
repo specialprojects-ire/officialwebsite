@@ -76,20 +76,8 @@
         .reveal.is-visible { opacity: 1; transform: none; }
 
 
-        .hero-bg {
-            background:
-                radial-gradient(60% 55% at 78% 42%, rgba(97,217,51,.22), transparent 70%),
-                radial-gradient(45% 45% at 10% 100%, rgba(255,147,16,.16), transparent 70%),
-                linear-gradient(160deg, #1E3D16 0%, #2A5918 55%, #3F752B 100%);
-        }
-        .hero-gradient-text { background: linear-gradient(90deg, #FFB054 0%, #FF9310 45%, #8FE86A 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-        .hero-node { position: absolute; transform: translate(-50%, -50%); display: flex; align-items: center; gap: .6rem; padding: .55rem .9rem .55rem .55rem; border-radius: 9999px; background: rgba(30,61,22,.78); border: 1px solid rgba(255,255,255,.16); box-shadow: 0 10px 30px rgba(0,0,0,.25); backdrop-filter: blur(6px); white-space: nowrap; }
-        .hero-node-icon { width: 2.1rem; height: 2.1rem; border-radius: 9999px; display: flex; align-items: center; justify-content: center; font-size: .85rem; flex: none; }
-        .hero-spin { transform-origin: 260px 260px; animation: hero-spin 60s linear infinite; }
-        .hero-flow line { stroke-dasharray: 4 8; animation: hero-flow 1.6s linear infinite; }
-        @keyframes hero-spin { to { transform: rotate(360deg); } }
-        @keyframes hero-flow { to { stroke-dashoffset: -24; } }
-        @media (max-width: 480px) { .hero-node-l { left: 22% !important; top: 77% !important; } .hero-node-r { left: 78% !important; top: 77% !important; } .hero-node { padding: .4rem .7rem .4rem .4rem; gap: .45rem; } .hero-node-icon { width: 1.7rem; height: 1.7rem; font-size: .7rem; } }
+        .hero-lenses .lens { transform-box: fill-box; transform-origin: center; animation: lens-in .8s cubic-bezier(.16,1,.3,1) var(--d) both; }
+        @keyframes lens-in { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: none; } }
 
         .mark { background: rgba(255, 140, 0, .25); color: #FFE6C7; border-radius: 4px; padding: 0 3px; }
 
@@ -197,112 +185,72 @@
 
     <!-- ============ HERO ============ -->
     <section id="top" class="relative overflow-hidden bg-navy-950 text-white">
-        <div class="absolute inset-0 hero-bg" aria-hidden="true"></div>
-        <div class="absolute inset-0 hero-grid" aria-hidden="true"></div>
-
-        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:pt-16 lg:pb-24">
-            <div class="grid lg:grid-cols-12 gap-14 lg:gap-8 items-center">
-                <div class="lg:col-span-6">
-                    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-semibold tracking-wide text-white">
-                        <i class="fa-solid fa-wand-magic-sparkles text-brand-300" aria-hidden="true"></i>
-                        AI-powered · Global · Healthcare technology
-                    </span>
-                    <h1 class="font-display mt-6 text-4xl sm:text-5xl xl:text-[3.75rem] font-extrabold leading-[1.06]">
-                        Global healthcare technology,
-                        <span class="hero-gradient-text block mt-1">powered by AI.</span>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 lg:pt-16 lg:pb-24">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                <div class="lg:col-span-7">
+                    <h1 class="font-display text-[2.05rem] min-[400px]:text-[2.3rem] sm:text-6xl xl:text-[4.4rem] font-extrabold leading-[1.04] tracking-[-0.035em]">
+                        <span class="block">AI at the core.</span>
+                        <span class="block">Experts in the loop.</span>
+                        <span class="block">Built for the world.</span>
                     </h1>
-                    <p class="mt-6 text-lg text-white/90 leading-relaxed max-w-xl">
-                        Trinethra brings AI to medical coding, revenue cycle management and healthcare software for hospitals, physician groups and health plans worldwide. Every result is checked through three lenses by certified professionals.
+                    <p class="mt-7 text-lg text-[#C9D8BF] leading-relaxed max-w-[34rem]">
+                        Trinethra uses AI to code, bill and review clinical records for hospitals, physician groups and health plans around the world. Certified professionals check every result before it leaves our hands.
                     </p>
                     <div class="mt-9 flex flex-wrap gap-3">
-                        <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-500 text-navy-950 font-semibold hover:bg-brand-400 transition-colors">
-                            Schedule a consultation <i class="fa-solid fa-arrow-right text-sm" aria-hidden="true"></i>
-                        </a>
-                        <a href="#services" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border border-white/20 text-white font-semibold hover:bg-white/10 transition-colors">
-                            Explore services
-                        </a>
+                        <a href="#contact" class="inline-flex items-center px-6 py-3.5 rounded-xl bg-brand-500 text-navy-950 font-semibold hover:bg-brand-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Schedule a consultation</a>
+                        <a href="#services" class="inline-flex items-center px-6 py-3.5 rounded-xl border border-white/25 text-white font-semibold hover:bg-white/10 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">Explore services</a>
                     </div>
-                    <ul class="mt-10 grid sm:grid-cols-3 gap-3">
-                        <li class="flex items-center gap-3 sm:block rounded-xl bg-white/[0.07] border border-white/10 px-4 py-3">
-                            <i class="fa-solid fa-eye text-brand-300 w-5 text-center sm:w-auto" aria-hidden="true"></i>
-                            <span><span class="block sm:mt-2 text-sm font-semibold text-white">Three-lens review</span>
-                            <span class="block text-xs text-white/75 mt-0.5">Clinical · Financial · Compliance</span></span>
-                        </li>
-                        <li class="flex items-center gap-3 sm:block rounded-xl bg-white/[0.07] border border-white/10 px-4 py-3">
-                            <i class="fa-solid fa-shield-halved text-[#8FE86A] w-5 text-center sm:w-auto" aria-hidden="true"></i>
-                            <span><span class="block sm:mt-2 text-sm font-semibold text-white">HIPAA-compliant</span>
-                            <span class="block text-xs text-white/75 mt-0.5">Secure, PHI-masked operations</span></span>
-                        </li>
-                        <li class="flex items-center gap-3 sm:block rounded-xl bg-white/[0.07] border border-white/10 px-4 py-3">
-                            <i class="fa-solid fa-earth-asia text-brand-300 w-5 text-center sm:w-auto" aria-hidden="true"></i>
-                            <span><span class="block sm:mt-2 text-sm font-semibold text-white">24/7 global delivery</span>
-                            <span class="block text-xs text-white/75 mt-0.5">Teams across time zones</span></span>
-                        </li>
+                    <ul class="mt-10 space-y-2.5 text-[15px] text-white">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-eye w-5 text-center text-brand-400" aria-hidden="true"></i> Three-lens review on every chart</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-shield-halved w-5 text-center text-[#8FE86A]" aria-hidden="true"></i> HIPAA-compliant operations</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-clock w-5 text-center text-white/80" aria-hidden="true"></i> 24/7 delivery across time zones</li>
                     </ul>
                 </div>
 
-                <!-- Visual: AI core on a global wireframe, with the three review lenses in orbit -->
-                <div class="lg:col-span-6">
-                    <div class="hero-orbit relative mx-auto w-full max-w-[520px] aspect-square">
-                        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 520 520" fill="none" aria-hidden="true">
-                            <defs>
-                                <radialGradient id="hero-core-glow" cx="50%" cy="50%" r="50%">
-                                    <stop offset="0" stop-color="#FF9310" stop-opacity=".35"/>
-                                    <stop offset="1" stop-color="#FF9310" stop-opacity="0"/>
-                                </radialGradient>
-                                <linearGradient id="hero-link" gradientUnits="userSpaceOnUse" x1="60" y1="60" x2="460" y2="460">
-                                    <stop offset="0" stop-color="#FFB054"/><stop offset="1" stop-color="#8FE86A"/>
-                                </linearGradient>
-                            </defs>
-                            <g stroke="#FFFFFF" stroke-opacity=".14" stroke-width="1">
-                                <circle cx="260" cy="260" r="170"/>
-                                <ellipse cx="260" cy="260" rx="120" ry="170"/>
-                                <ellipse cx="260" cy="260" rx="60" ry="170"/>
-                                <line x1="260" y1="90" x2="260" y2="430"/>
-                                <ellipse cx="260" cy="260" rx="170" ry="30"/>
-                                <ellipse cx="260" cy="190" rx="155" ry="22"/>
-                                <ellipse cx="260" cy="330" rx="155" ry="22"/>
-                                <ellipse cx="260" cy="130" rx="110" ry="14"/>
-                                <ellipse cx="260" cy="390" rx="110" ry="14"/>
+                <!-- Three lenses reading one clinical note -->
+                <figure class="lg:col-span-5">
+                    <svg class="hero-lenses w-full max-w-[560px] mx-auto h-auto" viewBox="0 0 560 560" role="img" aria-labelledby="lens-title lens-desc">
+                        <title id="lens-title">Three-lens review of a clinical note</title>
+                        <desc id="lens-desc">A progress note checked through three lenses. Clinical: codes E11.22 and N18.32 for diabetic chronic kidney disease, stage 3b. Compliance: MEAT criteria met, with eGFR 38 as evidence. Financial: a clean claim with no payer edits.</desc>
+                        <g font-family="Inter, system-ui, sans-serif">
+                            <rect x="120" y="110" width="320" height="360" rx="14" fill="#FFFFFF"/>
+                            <text x="144" y="178" font-size="12.5" font-weight="600" fill="#6B7766">Progress note</text>
+                            <text x="416" y="178" font-size="12.5" fill="#6B7766" text-anchor="end">Encounter 20417</text>
+                            <line x1="144" y1="192" x2="416" y2="192" stroke="#E3E8DF"/>
+                            <rect x="131" y="223" width="4" height="45" rx="2" fill="#61D933"/>
+                            <g font-size="14.5" fill="#24301F">
+                                <text x="144" y="214">72-year-old man, follow-up visit.</text>
+                                <text x="144" y="238" fill="#2F7A12" font-weight="600">Type 2 diabetes with diabetic chronic</text>
+                                <text x="144" y="262"><tspan fill="#2F7A12" font-weight="600">kidney disease.</tspan> Latest <tspan fill="#2A5918" font-weight="700" text-decoration="underline">eGFR 38</tspan>,</text>
+                                <text x="144" y="286">consistent with CKD stage 3b.</text>
+                                <text x="144" y="310">Hypertension controlled on current</text>
+                                <text x="144" y="334">regimen. Reduce metformin dose and</text>
+                                <text x="144" y="358">recheck renal panel in 3 months.</text>
                             </g>
-                            <circle class="hero-spin" cx="260" cy="260" r="215" stroke="#FFFFFF" stroke-opacity=".28" stroke-dasharray="2 10" stroke-linecap="round"/>
-                            <circle cx="260" cy="260" r="110" fill="url(#hero-core-glow)"/>
-                            <g stroke="url(#hero-link)" stroke-width="1.6" stroke-linecap="round" class="hero-flow">
-                                <line x1="260" y1="200" x2="260" y2="70"/>
-                                <line x1="312" y1="290" x2="424" y2="355"/>
-                                <line x1="208" y1="290" x2="96" y2="355"/>
+                            <g fill="#EEF2EA"><rect x="144" y="384" width="230" height="9" rx="4.5"/><rect x="144" y="404" width="190" height="9" rx="4.5"/><rect x="144" y="424" width="210" height="9" rx="4.5"/></g>
+
+                            <g class="lens" style="--d:.15s">
+                                <circle cx="280" cy="84" r="74" fill="#FFFFFF" stroke="#FF9310" stroke-width="7"/>
+                                <text x="280" y="62" font-size="13" font-weight="700" fill="#B35F00" text-anchor="middle">Financial</text>
+                                <text x="280" y="88" font-size="18" font-weight="700" fill="#24301F" text-anchor="middle">Clean claim</text>
+                                <text x="280" y="109" font-size="12.5" fill="#6B7766" text-anchor="middle">0 payer edits</text>
                             </g>
-                        </svg>
-
-                        <!-- AI core -->
-                        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center">
-                            <div class="w-[28%] min-w-[104px] aspect-square rounded-full bg-white shadow-2xl shadow-black/40 ring-8 ring-white/10 flex items-center justify-center">
-                                <img src="assets/logo/trinethra-icon.svg" alt="" class="w-[68%] h-auto">
-                            </div>
-                            <span class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-500 text-navy-950 text-xs font-bold tracking-wide">
-                                <i class="fa-solid fa-microchip" aria-hidden="true"></i> AI engine
-                            </span>
-                        </div>
-
-                        <!-- The three lenses -->
-                        <div class="hero-node" style="left:50%;top:8.5%">
-                            <span class="hero-node-icon bg-[#61D933] text-navy-950"><i class="fa-solid fa-stethoscope" aria-hidden="true"></i></span>
-                            <span><span class="block text-sm font-semibold">Clinical</span><span class="block text-[11px] text-white/75">Accurate codes</span></span>
-                        </div>
-                        <div class="hero-node hero-node-r" style="left:84%;top:70%">
-                            <span class="hero-node-icon bg-brand-500 text-navy-950"><i class="fa-solid fa-sack-dollar" aria-hidden="true"></i></span>
-                            <span><span class="block text-sm font-semibold">Financial</span><span class="block text-[11px] text-white/75">Faster payment</span></span>
-                        </div>
-                        <div class="hero-node hero-node-l" style="left:16%;top:70%">
-                            <span class="hero-node-icon bg-white text-navy-950"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
-                            <span><span class="block text-sm font-semibold">Compliance</span><span class="block text-[11px] text-white/75">Audit-ready</span></span>
-                        </div>
-
-                        <div class="absolute left-1/2 bottom-[2%] -translate-x-1/2 inline-flex items-center gap-2 rounded-full bg-white text-navy-900 px-4 py-2 shadow-xl text-xs font-semibold whitespace-nowrap">
-                            <i class="fa-solid fa-user-check text-brand-600" aria-hidden="true"></i> Human-validated AI
-                        </div>
-                    </div>
-                </div>
+                            <g class="lens" style="--d:.35s">
+                                <circle cx="442" cy="440" r="74" fill="#FFFFFF" stroke="#2A5918" stroke-width="7"/>
+                                <text x="442" y="418" font-size="13" font-weight="700" fill="#2A5918" text-anchor="middle">Compliance</text>
+                                <text x="442" y="444" font-size="18" font-weight="700" fill="#24301F" text-anchor="middle">MEAT met</text>
+                                <text x="442" y="465" font-size="12.5" fill="#6B7766" text-anchor="middle">Evidence: eGFR 38</text>
+                            </g>
+                            <g class="lens" style="--d:.55s">
+                                <circle cx="118" cy="440" r="74" fill="#FFFFFF" stroke="#61D933" stroke-width="7"/>
+                                <text x="118" y="418" font-size="13" font-weight="700" fill="#2F7A12" text-anchor="middle">Clinical</text>
+                                <text x="118" y="444" font-size="16" font-weight="700" fill="#24301F" text-anchor="middle">E11.22, N18.32</text>
+                                <text x="118" y="465" font-size="12.5" fill="#6B7766" text-anchor="middle">Diabetic CKD 3b</text>
+                            </g>
+                        </g>
+                    </svg>
+                    <figcaption class="mt-4 text-center text-sm text-[#C9D8BF]">Every chart is read by AI, then checked clinically, financially and for compliance.</figcaption>
+                </figure>
             </div>
         </div>
     </section>
