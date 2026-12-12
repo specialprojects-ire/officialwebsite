@@ -1387,7 +1387,7 @@
                 <div class="md:col-span-4">
                     <img src="assets/logo/trinethra-logo-reversed.svg" alt="Trinethra — Global Healthcare Technology Solutions" width="402" height="84" class="h-14 w-auto">
                     <p class="mt-5 text-sm leading-relaxed max-w-xs">AI-assisted medical coding, revenue cycle management and healthcare technology, delivered with clinical accuracy and compliance built in.</p>
-                    <div id="social-links" class="mt-6 flex gap-2"></div>
+                    <div id="social-links" class="mt-6 flex flex-wrap gap-3"></div>
                 </div>
                 <div class="md:col-span-3">
                     <h3 class="text-sm font-semibold text-white">Services</h3>
@@ -1459,8 +1459,9 @@
         .cta-dark:hover { background: #4A8534; }
         .apply-link { display: inline-flex; align-items: center; gap: .4rem; font-size: .875rem; font-weight: 600; color: #A85800; cursor: pointer; }
         .apply-link:hover { color: #3F752B; }
-        .social { width: 2.25rem; height: 2.25rem; border-radius: .6rem; background: rgba(255,255,255,.06); display: inline-flex; align-items: center; justify-content: center; color: #CBD5E1; }
-        .social:hover { background: rgba(255,255,255,.12); color: #fff; }
+        .social { width: 2.5rem; height: 2.5rem; border-radius: 9999px; background: rgba(255,255,255,.1); display: inline-flex; align-items: center; justify-content: center; color: #fff; transition: background-color .2s, transform .2s; }
+        .social:hover { background: rgba(255,255,255,.2); transform: translateY(-2px); }
+        .social:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
     </style>
 
     <script>
@@ -1476,10 +1477,12 @@
             },
             phone: '',                              // e.g. '+91 98765 43210' — leave empty to hide
             address: 'India',                       // TODO: full registered office address
-            social: {
+            social: {                               // TODO: real profile URLs. Empty = placeholder '#' link
+                facebook: '',                       // e.g. 'https://www.facebook.com/…'
+                x: '',                              // e.g. 'https://x.com/…'
                 linkedin: '',                       // e.g. 'https://www.linkedin.com/company/…'
-                x: '',
-                youtube: '',
+                instagram: '',                      // e.g. 'https://www.instagram.com/…'
+                youtube: '',                        // e.g. 'https://www.youtube.com/@…'
             },
             // Leadership team: add real people to show their cards in the Leadership section, e.g.
             // { name: 'Full Name', role: 'Managing Director', bio: 'One line about their background.', linkedin: 'https://www.linkedin.com/in/...' }
@@ -1527,15 +1530,24 @@
             document.getElementById('leadership-areas').classList.add('hidden');
         }
 
-        const socialIcons = { linkedin: 'fa-linkedin-in', x: 'fa-x-twitter', youtube: 'fa-youtube' };
-        const socialLabels = { linkedin: 'LinkedIn', x: 'X', youtube: 'YouTube' };
+        // Inline SVG brand icons (Font Awesome Free 6.7, CC BY 4.0): [viewBox, path]
+        const socialIcons = {
+            facebook: ['0 0 320 512', 'M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z'],
+            x: ['0 0 512 512', 'M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z'],
+            linkedin: ['0 0 448 512', 'M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z'],
+            instagram: ['0 0 448 512', 'M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z'],
+            youtube: ['0 0 576 512', 'M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z'],
+        };
+        const socialLabels = { facebook: 'Facebook', x: 'X', linkedin: 'LinkedIn', instagram: 'Instagram', youtube: 'YouTube' };
         const socialWrap = document.getElementById('social-links');
         Object.entries(SITE.social).forEach(([key, url]) => {
-            if (!url) return;
             const a = document.createElement('a');
-            a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'social';
+            a.className = 'social';
+            if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+            else { a.href = '#'; a.addEventListener('click', e => e.preventDefault()); }
             a.setAttribute('aria-label', 'Trinethra on ' + socialLabels[key]);
-            a.innerHTML = `<i class="fa-brands ${socialIcons[key]}" aria-hidden="true"></i>`;
+            const [vb, d] = socialIcons[key];
+            a.innerHTML = `<svg viewBox="${vb}" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
             socialWrap.appendChild(a);
         });
 
