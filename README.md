@@ -12,7 +12,7 @@ Final logo, approved 2026-12-12: a vilvam (bael) leaf with three leaflets (dark 
 | File | Use |
 | --- | --- |
 | `assets/logo/trinethra-logo.svg` | Main logo, for white or light backgrounds (site header) |
-| `assets/logo/trinethra-logo-reversed.svg` | For dark backgrounds (site footer): wordmark and dark leaf in white |
+| `assets/logo/trinethra-logo-reversed.svg` | For dark backgrounds (site footer): full-colour logo on a white rounded bar |
 | `assets/logo/trinethra-icon.svg` | Vilvam leaf only: favicon, app icon, social profile picture |
 | `assets/logo/trinethra-icon-512.png` / `apple-touch-icon.png` | PNG icons for browsers and phones |
 | `assets/logo/trinethra-social.png` | 1200×630 preview image for links shared on social media |
