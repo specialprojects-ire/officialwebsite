@@ -172,6 +172,8 @@
         @media (prefers-reduced-motion: reduce) { .leaf-svg .flow { stroke-dashoffset: 0; } }
         @media (max-width: 767px) { .leaf-svg .ls, .leaf-svg .badge, .leaf-svg .pill { display: none; } .leaf-svg .lt { font-size: 27px; } }
         .hero-sys, .hero-sys .leaf-svg text { font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji"; }
+        /* Laptop/desktop: keep the hero (incl. the controls bar) inside one screen */
+        @media (min-width: 1024px) { #top .leaf-svg { max-height: calc(100svh - 250px); width: auto; max-width: 100%; margin-inline: auto; } }
         .hs-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility .6s; }
         .hs-slide.is-active { opacity: 1; visibility: visible; }
         .hs-slide.is-active .hs-text > * { animation: hs-up .7s cubic-bezier(.16,1,.3,1) both; }
@@ -330,7 +332,7 @@
     <section id="top" class="hero-sys relative overflow-hidden bg-[#1E3D16] text-white">
         <div class="h-1.5 grid grid-cols-3" aria-hidden="true"><span class="bg-[#61D933]"></span><span class="bg-[#FF9310]"></span><span class="bg-[#2A5918]"></span></div>
         <div class="absolute inset-0" aria-hidden="true"><div class="hs-bg is-active" style="background-image:url('assets/hero/hero-ai-coding.jpg')"></div><div class="hs-bg" style="background-image:url('assets/hero/hero-security.jpg')"></div><div class="hs-bg" style="background-image:url('assets/hero/hero-ai-pipeline.jpg')"></div><div class="hs-bg" style="background-image:url('assets/hero/hero-medical-intelligence.jpg')"></div><div class="hs-bg" style="background-image:url('assets/hero/hero-software-development.jpg')"></div><div class="hs-bg" style="background-image:url('assets/hero/hero-workflows.jpg')"></div><div class="absolute inset-0 bg-gradient-to-r from-[#0F2608]/90 via-[#173A0D]/75 to-[#173A0D]/35"></div><div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0F2608]/70 to-transparent"></div></div>
-        <div id="hero-slider" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 lg:pt-20 lg:pb-10" role="region" aria-roledescription="carousel" aria-label="Trinethra highlights">
+        <div id="hero-slider" class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-8 lg:pt-8 lg:pb-6" role="region" aria-roledescription="carousel" aria-label="Trinethra highlights">
             <div class="hs-track grid">
                     <div class="hs-slide is-active grid content-start lg:content-center lg:grid-cols-12 gap-8 lg:gap-10 items-center" role="group" aria-roledescription="slide" aria-label="1 of 6: Transforming Healthcare through Advanced AI Intelligence">
                         <div class="hs-text lg:col-span-6">
@@ -405,7 +407,7 @@
                         <div class="lg:col-span-6 grid grid-cols-2 gap-3"><div class="p-6 rounded-3xl " style="background:#61D933;color:#1E3D16"><i class="fa-solid fa-check-double text-2xl" aria-hidden="true"></i><p class="mt-6 text-xl font-extrabold tracking-tight">Accurate coding</p><p class="mt-1 text-[15px] opacity-85">Clinical review on every chart</p></div><div class="p-6 rounded-3xl " style="background:#FF9310;color:#1E3D16"><i class="fa-solid fa-arrow-trend-down text-2xl" aria-hidden="true"></i><p class="mt-6 text-xl font-extrabold tracking-tight">Fewer denials</p><p class="mt-1 text-[15px] opacity-85">Payer edits caught before submission</p></div><div class="p-6 rounded-3xl col-span-2" style="background:#2A5918;color:#fff"><i class="fa-solid fa-sack-dollar text-2xl" aria-hidden="true"></i><p class="mt-6 text-xl font-extrabold tracking-tight">Maximum reimbursement</p><p class="mt-1 text-[15px] opacity-85">Clean claims, paid in full, with A/R followed up until every balance closes</p></div></div>
                     </div>
             </div>
-            <div class="mt-10 pt-5 border-t border-white/20 flex flex-col-reverse gap-5 md:flex-row md:items-center md:justify-between">
+            <div class="hs-bar mt-10 pt-5 lg:mt-6 lg:pt-4 border-t border-white/20 flex flex-col-reverse gap-5 md:flex-row md:items-center md:justify-between">
                 <ul class="flex flex-col sm:flex-row sm:flex-wrap gap-x-7 gap-y-2 text-[15px] text-white/90">
                     <li class="flex items-center gap-2.5"><i class="fa-solid fa-eye text-[#61D933]" aria-hidden="true"></i>Three-lens review</li>
                     <li class="flex items-center gap-2.5"><i class="fa-solid fa-shield-halved text-[#FF9310]" aria-hidden="true"></i>HIPAA-compliant</li>
@@ -1827,6 +1829,27 @@
         switchTool('raf');
         calculateRaf(); calculateEm(); searchIcd(); calculateDenials(); calculateCdi(); calculateRcm(); calculateAr();
     </script>
+<script>
+/* Hero fit: on screens >= 1024px wide, shrink the slides just enough that the
+   bottom bar (badges + slider controls) is visible without scrolling. */
+(function(){
+    var track = document.querySelector('#hero-slider .hs-track'), bar = document.querySelector('#hero-slider .hs-bar');
+    if (!track || !bar) return;
+    function fit(){
+        track.style.zoom = '';
+        if (innerWidth < 1024) return;
+        var y = scrollY, barBottom = bar.getBoundingClientRect().bottom + y + 16;
+        var over = barBottom - innerHeight;
+        if (over <= 0) return;
+        var h = track.getBoundingClientRect().height;
+        track.style.zoom = Math.max(0.72, (h - over) / h).toFixed(3);
+    }
+    var t; addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(fit, 100); });
+    addEventListener('load', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+    fit();
+})();
+</script>
 <script>(function(){var r=document.getElementById('hero-slider');if(!r)return;var B=[].slice.call(document.querySelectorAll('#top .hs-bg')),S=[].slice.call(r.querySelectorAll('.hs-slide')),D=[].slice.call(r.querySelectorAll('.hs-dot')),P=r.querySelector('.hs-pause'),i=0,t=null,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,hover=false;
 function go(n){S[i].classList.remove('is-active');S[i].setAttribute('aria-hidden','true');S[i].inert=true;D[i].removeAttribute('aria-current');B[i]&&B[i].classList.remove('is-active');i=(n+S.length)%S.length;B[i]&&B[i].classList.add('is-active');S[i].classList.add('is-active');S[i].removeAttribute('aria-hidden');S[i].inert=false;D[i].setAttribute('aria-current','true');}
 function tick(){clearInterval(t);if(!paused&&!hover)t=setInterval(function(){go(i+1)},7000);}
