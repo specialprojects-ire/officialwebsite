@@ -364,7 +364,9 @@
         section[id]:not(#top) { position: relative; isolation: isolate; overflow: hidden; }
         section[id]:not(#top)::before { content: ''; position: absolute; right: -48px; bottom: -56px; width: 560px; height: 560px; background: url('assets/logo/trinethra-icon.svg') no-repeat center / contain; opacity: .06; transform: rotate(-12deg); pointer-events: none; z-index: -1; }
         section#technology::before { filter: brightness(0) invert(1); opacity: .07; }
-        @media (max-width: 640px) { section[id]:not(#top)::before { width: 340px; height: 340px; right: -36px; bottom: -40px; } }
+        footer.site-footer { position: relative; isolation: isolate; overflow: hidden; }
+        footer.site-footer::before { content: ''; position: absolute; right: -48px; bottom: -56px; width: 560px; height: 560px; background: url('assets/logo/trinethra-icon.svg') no-repeat center / contain; filter: brightness(0) invert(1); opacity: .06; transform: rotate(-12deg); pointer-events: none; z-index: -1; }
+        @media (max-width: 640px) { section[id]:not(#top)::before, footer.site-footer::before { width: 340px; height: 340px; right: -36px; bottom: -40px; } }
     </style>
 </head>
 <body class="bg-white text-slate-700 font-sans antialiased">
@@ -1560,7 +1562,7 @@
     </main>
 
     <!-- ============ FOOTER ============ -->
-    <footer class="bg-navy-950 text-slate-400">
+    <footer class="site-footer bg-navy-950 text-slate-400">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-10">
             <div class="grid md:grid-cols-12 gap-10">
                 <div class="md:col-span-4">
