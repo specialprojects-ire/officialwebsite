@@ -359,6 +359,12 @@
             .reveal { opacity: 1; transform: none; transition: none; }
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
+
+        /* Brand leaves: a very faint watermark in the bottom-right corner of each section */
+        section[id]:not(#top) { position: relative; isolation: isolate; overflow: hidden; }
+        section[id]:not(#top)::before { content: ''; position: absolute; right: -24px; bottom: -28px; width: 280px; height: 280px; background: url('assets/logo/trinethra-icon.svg') no-repeat center / contain; opacity: .06; transform: rotate(-12deg); pointer-events: none; z-index: -1; }
+        section#technology::before { filter: brightness(0) invert(1); opacity: .07; }
+        @media (max-width: 640px) { section[id]:not(#top)::before { width: 170px; height: 170px; right: -18px; bottom: -20px; } }
     </style>
 </head>
 <body class="bg-white text-slate-700 font-sans antialiased">
