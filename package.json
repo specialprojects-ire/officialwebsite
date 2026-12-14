@@ -1,0 +1,11 @@
+{
+  "name": "trinethra-website",
+  "private": true,
+  "description": "Trinethra official website",
+  "scripts": {
+    "build:css": "tailwindcss -c tailwind.config.js -i src/tailwind.css -o assets/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

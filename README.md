@@ -57,3 +57,18 @@ Hero · Commitments · About (with corporate overview) · Services (7) · Who we
 Navigation keeps the original site's menus: **Company** (Who We Are, Corporate Overview, Global Delivery Model, Trust & Quality, Leadership Team, News Room), **Solutions**, **Technology**, **Tools** (all 7 calculators) and **Connect** (Careers, Contact, Case Studies & Insights).
 
 The news room and case studies contain example content. Replace them with real announcements and client stories (with permission) before launch.
+
+## Styles (Tailwind)
+
+The page uses a prebuilt Tailwind stylesheet at `assets/css/tailwind.css` (no Tailwind CDN script).
+After adding or changing Tailwind classes in `index.html`, rebuild it:
+
+```bash
+npm install
+npm run build:css
+```
+
+## SEO files
+
+- `robots.txt` and `sitemap.xml` point to `https://www.trinethrahealth.com/`. Update `<lastmod>` in the sitemap when the page changes.
+- The canonical address, social tags and structured data (JSON-LD) are in the `<head>` of `index.html`.
