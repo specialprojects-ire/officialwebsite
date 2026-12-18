@@ -1,10 +1,13 @@
-/* Trinethra help assistant — Phase 1 (guided answers, no server, no AI).
-   Answers come from the content below. Edit TOPICS / FAQ to change what it says. */
+/* Trinethra AI Assistant.
+   Pre-written answers (TOPICS / FAQ below) come first. Questions they don't cover go to the
+   Cloudflare Worker at AI_URL, which answers with Workers AI. If it fails, we offer an expert. */
 (function () {
     'use strict';
 
     const contactEmail = () => (typeof SITE !== 'undefined' && SITE.email && SITE.email.contact) || 'contact@trinethra.com';
     const careersEmail = () => (typeof SITE !== 'undefined' && SITE.email && SITE.email.careers) || 'careers@trinethra.com';
+
+    const AI_URL = 'https://senthilkumarbio-ai.senthilkumarbio.workers.dev';
 
     // ---------- Content ----------
     const SERVICES = [
@@ -209,14 +212,33 @@
             const s = words.reduce((n, w) => n + (keys.some(k => k === w || (w.length > 3 && k.startsWith(w)) || (k.length > 3 && w.startsWith(k))) ? 1 : 0), 0);
             if (s > score) { score = s; best = f; }
         });
-        if (!best) {
-            bot('<p>I don\'t have an answer for that yet. A specialist can help: leave your details, or choose a topic below.</p>');
-            chips([{ label: 'Talk to an expert', icon: 'fa-user-doctor', main: true, go: () => topic('expert') }].concat(START.slice(0, 4)));
-            return;
-        }
+        if (!best) return askAI(q);
         if (best.topic) return topic(best.topic);
         bot(best.a);
         chips([{ label: 'Talk to an expert', icon: 'fa-user-doctor', main: true, go: () => topic('expert') }, back()]);
+    }
+
+    function noAnswer() {
+        bot('<p>I don\'t have an answer for that yet. A specialist can help: leave your details, or choose a topic below.</p>');
+        chips([{ label: 'Talk to an expert', icon: 'fa-user-doctor', main: true, go: () => topic('expert') }].concat(START.slice(0, 4)));
+    }
+
+    // Questions the pre-written answers don't cover go to the AI Worker
+    async function askAI(q) {
+        const t = add('ta-bot ta-typing', '<span></span><span></span><span></span>');
+        let text = '';
+        try {
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 15000);
+            const r = await fetch(AI_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: q.slice(0, 300) }), signal: ctrl.signal });
+            clearTimeout(timer);
+            if (r.ok) text = ((await r.json()).answer || '').trim();
+        } catch (e) { /* network error or timeout: fall back below */ }
+        t.remove();
+        if (!text) return noAnswer();
+        const paras = text.split(/\n{2,}/).map(p => '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>').join('');
+        bot(paras + '<p class="ta-ainote"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>AI-generated answer. A specialist can confirm details.</p>');
+        chips([{ label: 'Talk to an expert', icon: 'fa-user-doctor', main: true, go: () => topic('expert', 'Follow-up: ' + q.slice(0, 80)) }, back()]);
     }
 
     root.querySelector('.ta-foot').addEventListener('submit', e => {
