@@ -40,7 +40,7 @@
         { k: 'ai artificial intelligence nlp machine learning automation human loop', a: '<p>Our AI reads clinical documentation and suggests codes with the evidence behind them. A <b>certified coder reviews every suggestion</b>, so nothing is finalised by AI alone.</p>' },
         { k: 'certified certification aapc ahima coders credentials team staff trained', a: '<p>Our coders hold <b>AAPC and AHIMA</b> credentials, and <b>100% of our workforce is HIPAA-trained</b>.</p>' },
         { k: 'ehr epic cerner athena integration hl7 fhir systems software', a: '<p>We work inside the major <b>EHR and practice management systems</b>, and our engineers build integrations using <b>HL7 v2, FHIR R4 and X12</b> (837, 835, 270–271).</p>' },
-        { k: 'login log in sign in account portal password', a: '<p>Use <b>Log in</b> at the top right of the page and choose <b>Personal</b> or <b>Customer</b>. If you cannot sign in, leave your details and our team will help.</p>' },
+        { k: 'login log in sign in account portal password', a: '<p>Use <b>Log in</b> at the top right of the page. One Trinethra account signs you in to all our products. If you cannot sign in, leave your details and our team will help.</p>' },
     ];
 
     const TOPICS = {
@@ -114,8 +114,10 @@
     const hideHello = () => { hello.classList.remove('is-on'); window.removeEventListener('scroll', onScroll); };
     const onScroll = () => { if (window.scrollY > 300) hideHello(); };
     hello.addEventListener('click', () => { hideHello(); open(); });
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    if (menuBtn) menuBtn.addEventListener('click', hideHello); // never cover the open mobile menu
     setTimeout(() => {
-        if (root.classList.contains('is-open')) return;
+        if (root.classList.contains('is-open') || (menuBtn && menuBtn.getAttribute('aria-expanded') === 'true')) return;
         hello.classList.add('is-on'); launch.classList.add('is-waving');
         window.addEventListener('scroll', onScroll, { passive: true });
         setTimeout(hideHello, 8000);
