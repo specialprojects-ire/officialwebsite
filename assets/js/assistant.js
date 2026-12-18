@@ -81,13 +81,13 @@
     root.className = 'ta-root';
     root.innerHTML = `
         <button class="ta-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ta-panel">
-            <span class="ta-mark"><img src="assets/logo/trinethra-icon.svg" alt=""></span><span class="ta-dot" aria-hidden="true"></span>Ask Trinethra
+            <img class="ta-ai" src="assets/img/trinethra-ai.svg" alt=""><span class="ta-dot" aria-hidden="true"></span>Ask Trinethra AI
         </button>
         <div class="ta-panel" id="ta-panel" role="dialog" aria-modal="false" aria-labelledby="ta-title">
             <header class="ta-head">
-                <span class="ta-mark"><img src="assets/logo/trinethra-icon.svg" alt=""></span>
-                <div><h2 id="ta-title">Trinethra assistant</h2><p>Here to help, 24/7</p></div>
-                <button class="ta-x" type="button" aria-label="Close assistant"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                <img class="ta-ai" src="assets/img/trinethra-ai.svg" alt="">
+                <div><h2 id="ta-title">Trinethra AI Assistant</h2><p>Here to help, 24/7</p></div>
+                <button class="ta-x" type="button" aria-label="Close Trinethra AI Assistant"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </header>
             <div class="ta-log" aria-live="polite"></div>
             <form class="ta-foot" novalidate>
@@ -148,8 +148,12 @@
     }
 
     function greet() {
-        bot('<p>Hi, I\'m the Trinethra assistant. I can tell you about our services, security, pricing and careers, or connect you with a specialist.</p><p>What can I help you with?</p>');
+        const hero = document.createElement('div'); hero.className = 'ta-hero';
+        hero.innerHTML = '<img src="assets/img/trinethra-ai.svg" alt="Trinethra AI"><h3>Trinethra AI Assistant</h3><p>Answers on coding, revenue cycle, security and careers</p>';
+        log.appendChild(hero);
+        bot('<p>Hi, I\'m the Trinethra AI Assistant. I can tell you about our services, security, pricing and careers, or connect you with a specialist.</p><p>What can I help you with?</p>');
         chips(START);
+        requestAnimationFrame(() => { log.style.scrollBehavior = 'auto'; log.scrollTop = 0; log.style.scrollBehavior = ''; }); // show the welcome image first
     }
 
     function topic(name, arg) { TOPICS[name](arg); }
@@ -187,7 +191,7 @@
             const d = Object.fromEntries(new FormData(f));
             const err = f.querySelector('.ta-err');
             if (!d.name.trim() || !/^\S+@\S+\.\S+$/.test(d.email) || !d.msg.trim()) { err.textContent = 'Please add your name, a valid work email and your question.'; err.hidden = false; return; }
-            const body = `Name: ${d.name}\nEmail: ${d.email}\n\n${d.msg}\n\n(Sent from the website assistant)`;
+            const body = `Name: ${d.name}\nEmail: ${d.email}\n\n${d.msg}\n\n(Sent from the Trinethra AI Assistant)`;
             window.location.href = `mailto:${contactEmail()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             f.remove();
             bot(`<p>Thanks, ${esc(d.name.trim().split(' ')[0])}. Your email app will open with your message ready to send to our team. We reply within one business day.</p>`);
