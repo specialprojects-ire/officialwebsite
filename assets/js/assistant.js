@@ -84,11 +84,11 @@
     root.className = 'ta-root';
     root.innerHTML = `
         <button class="ta-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ta-panel">
-            <img class="ta-ai" src="assets/img/trinethra-ai.svg?v=20261218" alt=""><span class="ta-dot" aria-hidden="true"></span>Ask Trinethra AI
+            <img class="ta-ai" src="assets/img/trinethra-ai.svg?v=20261218b" alt=""><span class="ta-dot" aria-hidden="true"></span>Ask Trinethra AI
         </button>
         <div class="ta-panel" id="ta-panel" role="dialog" aria-modal="false" aria-labelledby="ta-title">
             <header class="ta-head">
-                <img class="ta-ai" src="assets/img/trinethra-ai.svg?v=20261218" alt="">
+                <img class="ta-ai" src="assets/img/trinethra-ai.svg?v=20261218b" alt="">
                 <div><h2 id="ta-title">Trinethra AI Assistant</h2><p>Here to help, 24/7</p></div>
                 <button class="ta-x" type="button" aria-label="Close Trinethra AI Assistant"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </header>
@@ -152,7 +152,7 @@
 
     function greet() {
         const hero = document.createElement('div'); hero.className = 'ta-hero';
-        hero.innerHTML = '<img src="assets/img/trinethra-ai.svg?v=20261218" alt="Trinethra AI"><h3>Trinethra AI Assistant</h3><p>Answers on coding, revenue cycle, security and careers</p>';
+        hero.innerHTML = '<img src="assets/img/trinethra-ai.svg?v=20261218b" alt="Trinethra AI"><h3>Trinethra AI Assistant</h3><p>Answers on coding, revenue cycle, security and careers</p>';
         log.appendChild(hero);
         bot('<p>Hi, I\'m the Trinethra AI Assistant. I can tell you about our services, security, pricing and careers, or connect you with a specialist.</p><p>What can I help you with?</p>');
         chips(START);
