@@ -38,6 +38,8 @@
 .ta-msg p + p, .ta-msg ul + p, .ta-msg p + ul { margin-top: 8px; }
 .ta-msg ul { margin: 0; padding-left: 18px; list-style: disc; }
 .ta-msg li::marker { color: #61D933; }
+.ta-msg .ta-ainote { margin-top: 8px; font-size: 11.5px; color: var(--ta-mut); display: flex; align-items: center; gap: 6px; }
+.ta-msg .ta-ainote i { color: var(--ta-o); }
 .ta-msg li + li { margin-top: 3px; }
 .ta-msg a { color: var(--ta-g); font-weight: 600; }
 .ta-bot { width: fit-content; background: #fff; border: 1px solid var(--ta-line); border-bottom-left-radius: 6px; }
