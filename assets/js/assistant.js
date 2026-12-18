@@ -203,12 +203,15 @@
         log.appendChild(f); scroll();
     }
 
-    // Free-text questions: match keywords against the FAQ
+    // Common words that must not trigger a pre-written answer on their own (e.g. "in" matching "log in")
+    const STOP = new Set('a an and are as at be by can could do does for from have how i in is it me my of on or our please should so that the this to us we what when where which who why will with would you your help about much long work time free start join offer provide'.split(' '));
+
+    // Free-text questions: match keywords against the FAQ; anything unmatched goes to the AI
     function answer(q) {
-        const words = q.toLowerCase().replace(/[^a-z0-9/ ]+/g, ' ').split(/\s+/).filter(w => w.length > 1);
+        const words = q.toLowerCase().replace(/[^a-z0-9/ ]+/g, ' ').split(/\s+/).filter(w => w.length > 1 && !STOP.has(w));
         let best = null, score = 0;
         FAQ.forEach(f => {
-            const keys = f.k.split(' ');
+            const keys = f.k.split(' ').filter(k => !STOP.has(k));
             const s = words.reduce((n, w) => n + (keys.some(k => k === w || (w.length > 3 && k.startsWith(w)) || (k.length > 3 && w.startsWith(k))) ? 1 : 0), 0);
             if (s > score) { score = s; best = f; }
         });
