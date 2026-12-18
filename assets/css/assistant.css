@@ -4,7 +4,8 @@
 /* Launcher */
 .ta-launch { position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; height: 56px; padding: 0 20px 0 8px; border: 0; border-radius: 999px; background: var(--ta-gd); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 14px 30px -10px rgba(20,41,15,.55); transition: transform .3s cubic-bezier(.16,1,.3,1), box-shadow .3s ease; }
 .ta-launch:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -10px rgba(20,41,15,.6); }
-.ta-launch:focus-visible { outline: 3px solid var(--ta-o); outline-offset: 3px; }
+.ta-launch { outline: 2.5px solid var(--ta-o); outline-offset: 3px; }
+.ta-launch:focus-visible { outline-width: 3.5px; outline-offset: 4px; box-shadow: 0 0 0 9px rgba(255,147,16,.25), 0 14px 30px -10px rgba(20,41,15,.55); }
 .ta-launch .ta-mark { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
 .ta-launch .ta-mark img { width: 26px; height: 26px; }
 .ta-launch .ta-ai { width: 44px; height: 44px; margin-left: -2px; filter: drop-shadow(0 0 6px rgba(97,217,51,.45)); }
