@@ -84,11 +84,11 @@
     root.className = 'ta-root';
     root.innerHTML = `
         <button class="ta-launch" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ta-panel">
-            <img class="ta-ai" src="assets/img/trinethra-ai.svg?v=20261218d" alt=""><span class="ta-dot" aria-hidden="true"></span>Ask Trinethra AI
+            <img class="ta-ai" src="assets/img/trinethra-ai.svg?v=20261218e" alt=""><span class="ta-dot" aria-hidden="true"></span>Ask Trinethra AI
         </button>
         <div class="ta-panel" id="ta-panel" role="dialog" aria-modal="false" aria-labelledby="ta-title">
             <header class="ta-head">
-                <img class="ta-ai" src="assets/img/trinethra-ai.svg?v=20261218d" alt="">
+                <img class="ta-ai" src="assets/img/trinethra-ai.svg?v=20261218e" alt="">
                 <div><h2 id="ta-title">Trinethra AI Assistant</h2><p>Here to help, 24/7</p></div>
                 <button class="ta-x" type="button" aria-label="Close Trinethra AI Assistant"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
             </header>
@@ -105,11 +105,27 @@
     document.body.appendChild(root);
 
     const launch = root.querySelector('.ta-launch');
+
+    // Wave hello: a small greeting bubble next to the launcher, shown once after the page loads
+    const hello = document.createElement('button');
+    hello.type = 'button'; hello.className = 'ta-hello'; hello.tabIndex = -1; hello.setAttribute('aria-hidden', 'true');
+    hello.innerHTML = '<span class="ta-hand">👋</span><span><b>Hi there!</b> Need help? Ask me.</span>';
+    root.appendChild(hello);
+    const hideHello = () => { hello.classList.remove('is-on'); window.removeEventListener('scroll', onScroll); };
+    const onScroll = () => { if (window.scrollY > 300) hideHello(); };
+    hello.addEventListener('click', () => { hideHello(); open(); });
+    setTimeout(() => {
+        if (root.classList.contains('is-open')) return;
+        hello.classList.add('is-on'); launch.classList.add('is-waving');
+        window.addEventListener('scroll', onScroll, { passive: true });
+        setTimeout(hideHello, 8000);
+    }, 1200);
     const log = root.querySelector('.ta-log');
     const input = root.querySelector('#ta-q');
     let started = false;
 
     function open() {
+        hello.classList.remove('is-on');
         root.classList.add('is-open');
         launch.setAttribute('aria-expanded', 'true');
         if (!started) { started = true; greet(); }
@@ -152,7 +168,7 @@
 
     function greet() {
         const hero = document.createElement('div'); hero.className = 'ta-hero';
-        hero.innerHTML = '<img src="assets/img/trinethra-ai.svg?v=20261218d" alt="Trinethra AI"><h3>Trinethra AI Assistant</h3><p>Answers on coding, revenue cycle, security and careers</p>';
+        hero.innerHTML = '<img src="assets/img/trinethra-ai.svg?v=20261218e" alt="Trinethra AI"><h3>Trinethra AI Assistant</h3><p>Answers on coding, revenue cycle, security and careers</p>';
         log.appendChild(hero);
         bot('<p>Hi, I\'m the Trinethra AI Assistant. I can tell you about our services, security, pricing and careers, or connect you with a specialist.</p><p>What can I help you with?</p>');
         chips(START);
